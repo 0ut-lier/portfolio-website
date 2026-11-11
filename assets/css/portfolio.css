@@ -643,3 +643,126 @@ body:not(.is-preload) #header .hero-tags, body:not(.is-preload) #header .hero-ac
 		padding-bottom: 1.65rem;
 	}
 }
+
+/* =========================================
+   NLPApp — Multi-task NLP animation
+   ========================================= */
+
+.visual-nlpapp .nlp-connector {
+    fill: none;
+    stroke: rgba(125, 211, 252, .42);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.visual-nlpapp .nlp-input,
+.visual-nlpapp .nlp-output {
+    fill: rgba(125, 211, 252, .07);
+    stroke: rgba(125, 211, 252, .55);
+    stroke-width: 1.2;
+}
+
+.visual-nlpapp .nlp-input-lines {
+    fill: none;
+    stroke: rgba(255, 255, 255, .48);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.visual-nlpapp .nlp-task rect {
+    fill: rgba(196, 181, 253, .08);
+    stroke: rgba(196, 181, 253, .48);
+    stroke-width: 1.1;
+}
+
+.visual-nlpapp .nlp-task circle {
+    fill: #7dd3fc;
+    filter: drop-shadow(0 0 3px rgba(125, 211, 252, .45));
+}
+
+.visual-nlpapp .nlp-task text {
+    fill: rgba(255, 255, 255, .78);
+    font: 8px monospace;
+    letter-spacing: .7px;
+}
+
+.visual-nlpapp .nlp-output-check {
+    fill: none;
+    stroke: #c4b5fd;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.visual-nlpapp .nlp-caption {
+    fill: rgba(255, 255, 255, .38);
+    font: 7px monospace;
+    letter-spacing: 1.5px;
+    text-anchor: middle;
+}
+
+/* Moving data indicator */
+.visual-nlpapp .nlp-flow-dot {
+    fill: #fff;
+    filter: drop-shadow(0 0 4px rgba(125, 211, 252, .9));
+    animation: nlp-flow 3.6s ease-in-out infinite;
+}
+
+/* Subtle task highlighting */
+.visual-nlpapp .nlp-task-one {
+    animation: nlp-task-glow 3.6s ease-in-out infinite;
+}
+
+.visual-nlpapp .nlp-task-two {
+    animation: nlp-task-glow 3.6s ease-in-out .7s infinite;
+}
+
+.visual-nlpapp .nlp-task-three {
+    animation: nlp-task-glow 3.6s ease-in-out 1.4s infinite;
+}
+
+@keyframes nlp-flow {
+    0% {
+        transform: translate(91px, 75px);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    42% {
+        transform: translate(132px, 75px);
+        opacity: 1;
+    }
+    68% {
+        transform: translate(169px, 75px);
+        opacity: .9;
+    }
+    100% {
+        transform: translate(278px, 75px);
+        opacity: 0;
+    }
+}
+
+@keyframes nlp-task-glow {
+    0%, 18%, 100% {
+        opacity: .62;
+    }
+    28%, 48% {
+        opacity: 1;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .visual-nlpapp .nlp-flow-dot,
+    .visual-nlpapp .nlp-task-one,
+    .visual-nlpapp .nlp-task-two,
+    .visual-nlpapp .nlp-task-three {
+        animation: none !important;
+    }
+
+    .visual-nlpapp .nlp-flow-dot {
+        display: none;
+    }
+}
